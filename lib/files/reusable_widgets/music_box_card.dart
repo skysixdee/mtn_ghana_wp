@@ -182,7 +182,7 @@ class MusicBoxCard extends StatelessWidget {
 
   Expanded musicBoxImage(BuildContext context) {
     String imageName =
-        (info.contentName ?? '').replaceAll(RegExp(r'\s+'), '').toLowerCase();
+        (info.musicBoxName ?? '').replaceAll(RegExp(r'\s+'), '').toLowerCase();
     return Expanded(
         child: Container(
             //color: isDarkTheme(context) ? blackD : transparent,

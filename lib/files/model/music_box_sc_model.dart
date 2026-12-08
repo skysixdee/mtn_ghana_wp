@@ -48,23 +48,18 @@ class MusicBoxScModel {
 class MusicBoxList {
   String? musicBoxId;
   String? musicBoxName;
-  String? contentName;
-  String? contentId;
+
   String? musicBoxIdpreviewImageUrl;
 
   MusicBoxList({
     this.musicBoxId,
     this.musicBoxName,
-    this.contentName,
-    this.contentId,
     this.musicBoxIdpreviewImageUrl,
   });
 
   factory MusicBoxList.fromJson(Map<String, dynamic> json) => MusicBoxList(
         musicBoxId: json["musicBoxId"] ?? json["musicboxId"],
         musicBoxName: json["musicBoxName"] ?? json["musicboxName"],
-        contentName: json["contentName"],
-        contentId: json["contentId"],
         musicBoxIdpreviewImageUrl: json["musicBoxIdpreviewImageUrl"] ??
             json["musicBoxpreviewImageUrl"],
       );
@@ -72,8 +67,6 @@ class MusicBoxList {
   Map<String, dynamic> toJson() => {
         "musicBoxId": musicBoxId,
         "musicBoxName": musicBoxName,
-        "contentName": contentName,
-        "contentId": contentId,
         "musicBoxIdpreviewImageUrl": musicBoxIdpreviewImageUrl,
       };
 }
