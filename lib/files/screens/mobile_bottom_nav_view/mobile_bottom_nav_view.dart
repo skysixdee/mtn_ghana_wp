@@ -35,9 +35,9 @@ class MobileBottomNavView extends StatelessWidget {
       context.goNamed(homeRoute);
     } else if (index == 1) {
       MusicBoxController con = Get.find();
-      if (con.musicBoxList.isEmpty) {
-        con.getMusicBoxx();
-      }
+      // if (con.musicBoxList.isEmpty) {
+      //   con.getCategoryMusicBox();
+      // }
       context.goNamed(musicBoxRoute);
     } else if (index == 2) {
       context.goNamed(moodDetectRoute);

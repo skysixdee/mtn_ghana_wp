@@ -16,8 +16,14 @@ Future<MusicBoxScModel> getMusicBoxCategroyApi(
     "tier": category //"GOLD"
   };
 
-  Map<String, dynamic> map =
-      await NetworkManager().post(getMusicBoxListUrl, jsonData: postData);
-  MusicBoxScModel model = MusicBoxScModel.fromJson(map);
-  return model;
+  try {
+    Map<String, dynamic> map =
+        await NetworkManager().post(getMusicBoxListUrl, jsonData: postData);
+    MusicBoxScModel model = MusicBoxScModel.fromJson(map);
+    return model;
+  } catch (e, stack) {
+    print("stack =====$stack");
+    print("error =====$e");
+    return MusicBoxScModel();
+  }
 }

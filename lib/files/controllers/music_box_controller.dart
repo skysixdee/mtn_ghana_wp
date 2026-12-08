@@ -1,103 +1,121 @@
-import 'package:mtn_ghana_wp/files/api_calls/get_music_box_api.dart';
 import 'package:mtn_ghana_wp/files/api_calls/get_music_box_category_api.dart';
 import 'package:mtn_ghana_wp/files/api_calls/get_music_box_content_api.dart';
-import 'package:mtn_ghana_wp/files/api_calls/get_my_tune_api.dart';
 import 'package:mtn_ghana_wp/files/model/music_box_content_model.dart';
 import 'package:mtn_ghana_wp/files/model/music_box_mw_model.dart';
 import 'package:mtn_ghana_wp/files/model/music_box_sc_model.dart';
-import 'package:mtn_ghana_wp/files/model/my_tunes_model.dart';
 import 'package:mtn_ghana_wp/files/model/tune_info.dart';
 import 'package:mtn_ghana_wp/files/reusable_widgets/print_custom.dart';
 import 'package:get/get.dart';
 
 class MusicBoxController extends GetxController {
-  RxBool isLoadingList = false.obs;
+  RxInt selectedTab = 0.obs;
+
   RxBool isLoadingContent = false.obs;
-  //List<ListToneApk> musicBoxList = [];
-  List<MusicBoxList> musicBoxList = [];
   List<TuneInfo> musicBoxContentList = [];
 
-  List<MusicBoxList> goldMusicBoxContentList = [];
-  List<MusicBoxList> silverMusicBoxContentList = [];
-  List<MusicBoxList> bronzeMusicBoxContentList = [];
+  RxBool isLoadingGold = false.obs;
+  RxBool isLoadingSilver = false.obs;
+  RxBool isLoadingBronze = false.obs;
+
+  RxList<MusicBoxList> goldMusicBoxContentList = <MusicBoxList>[].obs;
+  RxList<MusicBoxList> silverMusicBoxContentList = <MusicBoxList>[].obs;
+  RxList<MusicBoxList> bronzeMusicBoxContentList = <MusicBoxList>[].obs;
+
+  bool _goldLoaded = false;
+  bool _silverLoaded = false;
+  bool _bronzeLoaded = false;
 
   @override
-  void onInit() async {
-    customPrint("called");
+  void onInit() {
     super.onInit();
-    //getMusicBoxApi();
-    print("-------music box api------------------------");
+    customPrint("MusicBoxController onInit");
     getCategoryMusicBox();
   }
 
   getCategoryMusicBox() {
-    getGoldMusicBoxContent();
-    getSilverMusicBoxContent();
-    getBronzeMusicBoxContent();
-  }
-
-  getMusicBoxx() async {
-    //return
-    isLoadingList.value = true;
-    // MusicBoxMwModel model = await getMusicBoxApi();
-    // musicBoxList = model.responseMap?.musicBoxSearchList ?? [];
-    // customPrint("GOKULHARI==========${model.responseMap?.musicBoxSearchList?.length}");
-
-    MusicBoxScModel model = await getMusicBoxScApi();
-    musicBoxList = model.musicBoxList ?? [];
-    print("MusicboxList===============${musicBoxList}");
-    isLoadingList.value = false;
+    _getGoldMusicBoxContent();
+    _getSilverMusicBoxContent();
+    _getBronzeMusicBoxContent();
   }
 
   getMusicBoxContent(String id) async {
-    //return
     isLoadingContent.value = true;
-    MusicBoxContentModel model = await getMusicBoxContentApi(id);
-    musicBoxContentList = model.responseMap?.tonelist ?? [];
-    isLoadingContent.value = false;
+    try {
+      MusicBoxContentModel model = await getMusicBoxContentApi(id);
+      musicBoxContentList = model.responseMap?.tonelist ?? [];
+    } catch (e) {
+      customPrint("getMusicBoxContent error: $e");
+    } finally {
+      isLoadingContent.value = false;
+    }
   }
 
-  getGoldMusicBoxContent() async {
-    String id = "";
-    if (goldMusicBoxContentList.isNotEmpty) return;
-    //return
-    isLoadingContent.value = true;
-    goldMusicBoxContentList = List.generate(5, (_) => MusicBoxList());
-    MusicBoxScModel model =
-        await getMusicBoxCategroyApi(pageNo: 0, category: "GOLD");
-    goldMusicBoxContentList = model.musicBoxList ?? [];
-//goldMusicBoxContentList
-    // MusicBoxContentModel model = await getMusicBoxContentApi(id);
-    // goldMusicBoxContentList = model.responseMap?.tonelist ?? [];
+  _getGoldMusicBoxContent() async {
+    if (_goldLoaded || isLoadingGold.value) return;
 
-    isLoadingContent.value = false;
+    isLoadingGold.value = true;
+    // placeholders so Skeletonizer has something to draw
+    goldMusicBoxContentList.assignAll(List.generate(5, (_) => MusicBoxList()));
+    try {
+      MusicBoxScModel model =
+          await getMusicBoxCategroyApi(pageNo: 0, category: "GOLD");
+      goldMusicBoxContentList.assignAll(model.musicBoxList ?? []);
+      _goldLoaded = true;
+    } catch (e) {
+      customPrint("gold music box error: $e");
+      goldMusicBoxContentList.clear();
+    } finally {
+      isLoadingGold.value = false;
+    }
   }
 
-  getSilverMusicBoxContent() async {
-    String id = "";
-    if (silverMusicBoxContentList.isNotEmpty) return;
-    //return
-    isLoadingContent.value = true;
-    silverMusicBoxContentList = List.generate(5, (_) => MusicBoxList());
-    //MusicBoxContentModel model = await getMusicBoxContentApi(id);
-    MusicBoxScModel model =
-        await getMusicBoxCategroyApi(pageNo: 0, category: "SILVER");
-    silverMusicBoxContentList = model.musicBoxList ?? [];
-    //silverMusicBoxContentList = model.responseMap?.tonelist ?? [];
-    isLoadingContent.value = false;
+  _getSilverMusicBoxContent() async {
+    if (_silverLoaded || isLoadingSilver.value) return;
+
+    isLoadingSilver.value = true;
+    silverMusicBoxContentList
+        .assignAll(List.generate(5, (_) => MusicBoxList()));
+    try {
+      MusicBoxScModel model =
+          await getMusicBoxCategroyApi(pageNo: 0, category: "SILVER");
+      silverMusicBoxContentList.assignAll(model.musicBoxList ?? []);
+      _silverLoaded = true;
+    } catch (e) {
+      customPrint("silver music box error: $e");
+      silverMusicBoxContentList.clear();
+    } finally {
+      isLoadingSilver.value = false;
+    }
   }
 
-  getBronzeMusicBoxContent() async {
-    String id = "";
-    if (bronzeMusicBoxContentList.isNotEmpty) return;
-    //return
-    isLoadingContent.value = true;
-    bronzeMusicBoxContentList = List.generate(5, (_) => MusicBoxList());
-    MusicBoxScModel model =
-        await getMusicBoxCategroyApi(pageNo: 0, category: "BRONZE");
-    bronzeMusicBoxContentList = model.musicBoxList ?? [];
-    // MusicBoxContentModel model = await getMusicBoxContentApi(id);
-    // bronzeMusicBoxContentList = model.responseMap?.tonelist ?? [];
-    isLoadingContent.value = false;
+  _getBronzeMusicBoxContent() async {
+    if (_bronzeLoaded || isLoadingBronze.value) return;
+
+    isLoadingBronze.value = true;
+    bronzeMusicBoxContentList
+        .assignAll(List.generate(5, (_) => MusicBoxList()));
+    try {
+      MusicBoxScModel model =
+          await getMusicBoxCategroyApi(pageNo: 0, category: "BRONZE");
+      bronzeMusicBoxContentList.assignAll(model.musicBoxList ?? []);
+      _bronzeLoaded = true;
+    } catch (e) {
+      customPrint("bronze music box error: $e");
+      bronzeMusicBoxContentList.clear();
+    } finally {
+      isLoadingBronze.value = false;
+    }
+  }
+
+  /// Only (re)triggers a load for the tab (e.g. retry after a failure).
+  /// The screen reads the lists directly, so nothing is copied here.
+  onTabSelection(int index) {
+    if (index == 1) {
+      _getSilverMusicBoxContent();
+    } else if (index == 2) {
+      _getBronzeMusicBoxContent();
+    } else {
+      _getGoldMusicBoxContent();
+    }
   }
 }

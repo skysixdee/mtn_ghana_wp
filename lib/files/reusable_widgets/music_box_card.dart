@@ -13,6 +13,7 @@ import 'package:mtn_ghana_wp/files/utility/images.dart';
 import 'package:mtn_ghana_wp/files/utility/strings.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mtn_ghana_wp/main.dart';
 
 class MusicBoxCard extends StatelessWidget {
   const MusicBoxCard(
@@ -31,9 +32,17 @@ class MusicBoxCard extends StatelessWidget {
   final double? width;
   @override
   Widget build(BuildContext context) {
-    String imageName = (info.musicBoxName ?? '').replaceAll(RegExp(r'\s+'), '');
+    String imageName = "";
+    try {
+      imageName = (info.musicBoxName ?? '').replaceAll(RegExp(r'\s+'), '');
+    } catch (e) {
+      print("error in music box card = $e");
+      //return Container();
+    }
+
     return InkWell(
       onTap: () {
+        print("Music bix tapped");
         context.goNamed(
             isMyMusicBox ? myMusicBoxContentRoute : musicBoxContentRoute,
             queryParameters: {
@@ -76,17 +85,16 @@ class MusicBoxCard extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Flexible(
-                          child: SizedBox(
-                            height: 36,
-                            child: InkWell(
-                              hoverColor: Colors.transparent,
-                              splashColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () {
-                                print(
-                                    "info.musicBoxName == ${info.musicBoxName}");
-                                context.goNamed(
+                        SizedBox(
+                          height: 36,
+                          child: InkWell(
+                            hoverColor: Colors.transparent,
+                            splashColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () {
+                              print(
+                                  "info.musicBoxName == ${info.musicBoxName}");
+                              context.goNamed(
                                   isMyMusicBox
                                       ? myMusicBoxContentRoute
                                       : musicBoxContentRoute,
@@ -94,35 +102,46 @@ class MusicBoxCard extends StatelessWidget {
                                     'id': info.musicBoxId,
                                     'boxName': info.musicBoxName,
                                     'boxImage': info.musicBoxIdpreviewImageUrl
-                                  },
-                                );
-                                print("view all tune in music box");
-                              },
-                              child: leftButton ??
-                                  OutlinedButton.icon(
-                                    onPressed: null,
-                                    label: CustomText(
-                                      isSelectable: false,
-                                      maxLine: 1,
-                                      title: previewStr,
-                                      fontName: FontName.bold,
-                                      //si.isMobile ? FontName.bold:FontName.regular :
-                                      //fontName: FontName.bold,
-                                    ),
-                                    style: OutlinedButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 0),
-                                      side: BorderSide(
-                                          color: isDarkTheme(context)
-                                              ? whiteD
-                                              : black),
-                                      foregroundColor: black,
-                                    ),
+                                  }
+                                  //});
+                                  // queryParameters: {
+                                  //   'id': info.musicBoxId,
+                                  //   'boxName': info.musicBoxName,
+                                  //   'boxImage': info.musicBoxIdpreviewImageUrl
+                                  // },
+                                  );
+                              print("view all tune in music box");
+                            },
+                            child: leftButton ??
+                                OutlinedButton.icon(
+                                  onPressed: null,
+                                  label: Icon(
+                                    Icons.visibility_outlined,
+                                    color: appCont.isDarkTheme.value
+                                        ? whiteD
+                                        : black,
                                   ),
-                            ),
+                                  // CustomText(
+                                  //   isSelectable: false,
+                                  //   maxLine: 1,
+                                  //   title: previewStr,
+                                  //   fontName: FontName.bold,
+                                  //   //si.isMobile ? FontName.bold:FontName.regular :
+                                  //   //fontName: FontName.bold,
+                                  // ),
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 0),
+                                    side: BorderSide(
+                                        color: isDarkTheme(context)
+                                            ? whiteD
+                                            : black),
+                                    foregroundColor: black,
+                                  ),
+                                ),
                           ),
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 12),
                         Flexible(
                           child: SizedBox(
                             height: 36,
@@ -162,7 +181,8 @@ class MusicBoxCard extends StatelessWidget {
   }
 
   Expanded musicBoxImage(BuildContext context) {
-    String imageName = (info.musicBoxName ?? '').replaceAll(RegExp(r'\s+'), '');
+    String imageName =
+        (info.contentName ?? '').replaceAll(RegExp(r'\s+'), '').toLowerCase();
     return Expanded(
         child: Container(
             //color: isDarkTheme(context) ? blackD : transparent,

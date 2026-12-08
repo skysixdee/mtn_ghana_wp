@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
-    musicBoxController.getMusicBoxx();
+    musicBoxController.getCategoryMusicBox();
     homeController.attachScrollController(_scrollController, _categoryKey);
     searchFocusNode.addListener(_handleFocusChange);
     super.initState();

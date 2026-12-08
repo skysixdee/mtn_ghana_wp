@@ -17,85 +17,86 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 
-class MusicBoxView extends StatefulWidget {
-  const MusicBoxView({super.key});
+class MusicBoxView11 extends StatefulWidget {
+  const MusicBoxView11({super.key});
 
   @override
-  State<MusicBoxView> createState() => _MusicBoxViewState();
+  State<MusicBoxView11> createState() => _MusicBoxViewState();
 }
 
-class _MusicBoxViewState extends State<MusicBoxView> {
+class _MusicBoxViewState extends State<MusicBoxView11> {
   final MusicBoxController con = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    return ResponsiveBuilder(
-      builder: (context, si) {
-        return Container(
-          color: isDarkTheme(context) ? blackTest : lightGreyTest,
-          child: Obx(
-            () {
-              return con.isLoadingList.value
-                  ? loadingIndicator()
-                  : Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: si.isMobile ? 8.0 : 25, vertical: 20),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              CustomText(
-                                title: musicBoxStr,
-                                fontName: FontName.bold,
-                                fontSize: si.isMobile ? 16 : 20,
-                              ),
-                              GenericButton(
-                                textColor:
-                                    isDarkTheme(context) ? whiteD : black,
-                                title: seeMoreStr,
-                                textColorD: whiteD,
-                                bgColor: Colors.transparent,
-                                borderColor: grey,
-                                fontSize: si.isMobile ? 12 : 14,
-                                onTap: () {
-                                  context.push(musicBoxRoute);
-                                },
-                              )
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          SizedBox(
-                              height: si.isMobile ? 200 : 280,
-                              child: ListView.builder(
-                                itemCount: con.musicBoxList.length,
-                                shrinkWrap: true,
-                                scrollDirection: Axis.horizontal,
-                                physics: const BouncingScrollPhysics(
-                                  parent: AlwaysScrollableScrollPhysics(),
-                                ),
-                                itemBuilder: (context, index) {
-                                  return Padding(
-                                    padding: EdgeInsets.only(
-                                        left: index == 0 ? 6.0 : 0,
-                                        right: 16.0,
-                                        top: 6),
-                                    child: MusicBoxCard(
-                                      width: si.isMobile ? 160 : null,
-                                      info: con.musicBoxList[index],
-                                      index: index,
-                                    ),
-                                  );
-                                },
-                              )),
-                        ],
-                      ),
-                    );
-            },
-          ),
-        );
-      },
-    );
+    return Text("data");
+    // ResponsiveBuilder(
+    //   builder: (context, si) {
+    //     return Container(
+    //       color: isDarkTheme(context) ? blackTest : lightGreyTest,
+    //       child: Obx(
+    //         () {
+    //           return con.is.value
+    //               ? loadingIndicator()
+    //               : Padding(
+    //                   padding: EdgeInsets.symmetric(
+    //                       horizontal: si.isMobile ? 8.0 : 25, vertical: 20),
+    //                   child: Column(
+    //                     mainAxisSize: MainAxisSize.min,
+    //                     children: [
+    //                       Row(
+    //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    //                         children: [
+    //                           CustomText(
+    //                             title: musicBoxStr,
+    //                             fontName: FontName.bold,
+    //                             fontSize: si.isMobile ? 16 : 20,
+    //                           ),
+    //                           GenericButton(
+    //                             textColor:
+    //                                 isDarkTheme(context) ? whiteD : black,
+    //                             title: seeMoreStr,
+    //                             textColorD: whiteD,
+    //                             bgColor: Colors.transparent,
+    //                             borderColor: grey,
+    //                             fontSize: si.isMobile ? 12 : 14,
+    //                             onTap: () {
+    //                               context.push(musicBoxRoute);
+    //                             },
+    //                           )
+    //                         ],
+    //                       ),
+    //                       const SizedBox(height: 10),
+    //                       // SizedBox(
+    //                       //     height: si.isMobile ? 200 : 280,
+    //                       //     child: ListView.builder(
+    //                       //       itemCount: con.musicBoxList.length,
+    //                       //       shrinkWrap: true,
+    //                       //       scrollDirection: Axis.horizontal,
+    //                       //       physics: const BouncingScrollPhysics(
+    //                       //         parent: AlwaysScrollableScrollPhysics(),
+    //                       //       ),
+    //                       //       itemBuilder: (context, index) {
+    //                       //         return Padding(
+    //                       //           padding: EdgeInsets.only(
+    //                       //               left: index == 0 ? 6.0 : 0,
+    //                       //               right: 16.0,
+    //                       //               top: 6),
+    //                       //           child: MusicBoxCard(
+    //                       //             width: si.isMobile ? 160 : null,
+    //                       //             info: con.musicBoxList[index],
+    //                       //             index: index,
+    //                       //           ),
+    //                       //         );
+    //                       //       },
+    //                       //     )),
+    //                     ],
+    //                   ),
+    //                 );
+    //         },
+    //       ),
+    //     );
+    //   },
+    // );
   }
 }
