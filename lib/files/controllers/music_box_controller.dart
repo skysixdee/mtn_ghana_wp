@@ -19,12 +19,16 @@ class MusicBoxController extends GetxController {
   void onInit() async {
     customPrint("called");
     super.onInit();
+    getMusicBoxx();
     //getMusicBoxApi();
     print("-------music box api------------------------");
   }
 
   getMusicBoxx() async {
     //return
+    if (isLoadingList.value) {
+      return;
+    }
     isLoadingList.value = true;
     // MusicBoxMwModel model = await getMusicBoxApi();
     // musicBoxList = model.responseMap?.musicBoxSearchList ?? [];
